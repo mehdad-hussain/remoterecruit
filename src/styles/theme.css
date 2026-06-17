@@ -1,0 +1,161 @@
+/*
+ * RemoteRecruit Theme
+ * ===================
+ *
+ * RETHEME: edit only the 4 base colors below. Everything else extends them
+ * without changing the current design (exact hex values preserved).
+ *
+ *   primary   #1e3e85  Navy  — hero/footer, sidebar, headings, navy buttons
+ *   secondary #52b4da  Sky   — accents, CTAs, tabs, pagination, links
+ *   tertiary  #facc15  Gold  — premium CTAs, tab accent, highlights
+ *   neutral   #11142d  Ink   — body text, dark tab bar, headings
+ *
+ * TOKEN MAP (class → where it appears)
+ * ────────────────────────────────────
+ * PRIMARY FAMILY
+ *   navy, navy-mid, navy-light     Hero/footer gradients, feature sections
+ *   dashboard-sidebar               Sidebar + mobile header background
+ *   dashboard-sidebar-active        Active nav item
+ *   sidebar-badge(-active)          Nav notification pills
+ *   sidebar-card-start/end          Promo + plan cards gradient
+ *   sidebar-progress-track          Usage bars in plan card
+ *   video-bg, video-modal-bg        Video thumbnail + modal
+ *
+ * SECONDARY FAMILY
+ *   sky, sky-light, sky-accessible  Buttons, borders, readable accent text
+ *   sky-mid, sky-bright, sky-cyan   Hero/footer gradient stops
+ *   sky-deep, sky-deep-mid          Footer gradient stops
+ *   dashboard-pagination-active     Active page number
+ *   job-post-border                 Job post card outline
+ *   footer-border                   Footer divider
+ *   cta-*                           CTA section decorations + background tints
+ *
+ * TERTIARY FAMILY
+ *   dashboard-gold, dashboard-gold-dark   Premium buttons, play icons
+ *   gold-accessible                       Gold text on white (a11y)
+ *   dashboard-tab-accent                  Active tab underline + border
+ *   tab-highlight                         "+N Individuals" count on new tab
+ *
+ * NEUTRAL FAMILY
+ *   ink, card-text, label, muted, subtle   Text hierarchy
+ *   hero-text, sidebar-text                 Text on dark/colored backgrounds
+ *   dashboard-bg, dashboard-input           Page + form field backgrounds
+ *   border-*, toggle-off, handle-neutral    UI borders and controls
+ *
+ * SEMANTIC (fixed — not tied to brand palette)
+ *   action-success / dashboard-success      Shortlist, success states
+ *   action-danger / dashboard-danger        Reject, reset filters, errors
+ *   lavender, detail, dashboard-applicant-card, job-post-bg  Light tints
+ *
+ * SHADOWS
+ *   shadow-dashboard-*, shadow-brand-*      Cards, tabs, pricing, CTA
+ *   shadow-inset-light                      Sidebar promo/plan cards
+ *   drop-shadow-brand-drop                  CTA dashboard preview image
+ */
+
+@theme {
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  /* ── Base palette (edit these 4 to retheme) ── */
+  --color-primary: #1e3e85;
+  --color-secondary: #52b4da;
+  --color-tertiary: #facc15;
+  --color-neutral: #11142d;
+
+  /* ── Primary scale ── */
+  --color-navy: var(--color-primary);
+  --color-navy-mid: #285995;
+  --color-navy-light: #336da6;
+  --color-dashboard-sidebar: #1a337e;
+  --color-dashboard-sidebar-active: #3b71a8;
+  --color-sidebar-badge: #243d7a;
+  --color-sidebar-badge-active: #2f5d94;
+  --color-sidebar-progress-track: #152a5c;
+  --color-sidebar-card-start: #4d8ec6;
+  --color-sidebar-card-end: #2b558d;
+  --color-video-bg: #1a1a2e;
+  --color-video-modal-bg: #0f0f1a;
+
+  /* ── Secondary scale ── */
+  --color-sky: var(--color-secondary);
+  --color-sky-mid: #377999;
+  --color-sky-light: #c2eeff;
+  --color-sky-bright: #7dd8f0;
+  --color-sky-cyan: #5ec8e8;
+  --color-sky-accessible: #1a6a8a;
+  --color-sky-deep: #448ebe;
+  --color-sky-deep-mid: #3b80b0;
+  --color-dashboard-pagination-active: var(--color-secondary);
+  --color-job-post-border: #5299b8;
+  --color-footer-border: #8ba3cc;
+  --color-cta-accent: #9b84f5;
+  --color-cta-gold-start: #fcd34d;
+  --color-cta-gold-end: #f59e0b;
+  --color-cta-blue-mid: #6eb8e0;
+  --color-cta-bg-start: #cfe2f8;
+  --color-cta-bg-mid: #d7d8f6;
+  --color-cta-bg-end: #dad2f4;
+
+  /* ── Tertiary scale ── */
+  --color-dashboard-gold: var(--color-tertiary);
+  --color-dashboard-gold-dark: #e6b84a;
+  --color-gold-accessible: #92400e;
+  --color-dashboard-tab-accent: #f0b429;
+  --color-tab-highlight: #84cc16;
+
+  /* ── Neutral scale ── */
+  --color-ink: var(--color-neutral);
+  --color-dashboard-tab-active: var(--color-neutral);
+  --color-card-text: #323445;
+  --color-label: #475569;
+  --color-muted: #6d6e7a;
+  --color-subtle: #767784;
+  --color-tab-icon: #616161;
+  --color-hero-text: #f5f7fe;
+  --color-sidebar-text: #e1e3f2;
+  --color-dashboard-bg: #f3f4f6;
+  --color-dashboard-input: var(--color-dashboard-bg);
+  --color-dashboard-card-bg: #f8f9fa;
+  --color-border-ui: #6b7280;
+  --color-border-ui-hover: #4b5563;
+  --color-border-subtle: #eef0f4;
+  --color-border-light: #e5e7eb;
+  --color-border-light-hover: #d1d5db;
+  --color-border-faint: var(--color-dashboard-bg);
+  --color-toggle-off: var(--color-border-light);
+  --color-handle-neutral: var(--color-border-light-hover);
+
+  /* ── Surface tints ── */
+  --color-lavender: #f6f4ff;
+  --color-detail: #ecf2ff;
+  --color-dashboard-applicant-card: #f4f7fe;
+  --color-dashboard-job-post: #f0f9ff;
+  --color-job-post-bg: #f0f7ff;
+  --color-tab-icon-bg: #f7f8fc;
+
+  /* ── Semantic (success / danger — independent of brand palette) ── */
+  --color-action-success: #166534;
+  --color-action-danger: #b91c1c;
+  --color-dashboard-success: #22c55e;
+  --color-success-ring: rgb(22 197 94 / 0.35);
+  --color-dashboard-danger: #ef4444;
+
+  /* ── Shadows ── */
+  --shadow-dashboard-card: 0 2px 10px rgb(26 51 126 / 0.06);
+  --shadow-dashboard-tab-active: 0 4px 14px rgb(26 51 126 / 0.22);
+  --shadow-brand-sm: 0 4px 16px rgb(49 89 211 / 0.12);
+  --shadow-brand-md: 0 8px 28px rgb(49 89 211 / 0.12);
+  --shadow-brand-lg: 0 10px 50px rgb(49 89 211 / 0.28);
+  --shadow-brand-card: 0 6px 24px rgb(26 51 126 / 0.1);
+  --shadow-brand-drop: 8px 0 24px 0 rgb(30 62 133 / 0.18);
+  --shadow-cta-sun: 0 0 24px rgb(249 194 46 / 0.45);
+  --shadow-cta-sphere: 0 4px 12px rgb(30 62 133 / 0.35);
+  --shadow-pricing-default: 14px 41px 100px rgb(49 89 211 / 0.12);
+  --shadow-pricing-premium: 14px 41px 100px rgb(49 89 211 / 0.18);
+  --shadow-inset-light: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --shadow-drawer: 0 -8px 40px rgb(0 0 0 / 0.15);
+  --shadow-action-hover: 0 4px 12px rgb(0 0 0 / 0.12);
+  --shadow-text-subtle: 0 4px 4px rgb(0 0 0 / 0.25);
+  --drop-shadow-brand-drop: 8px 0 24px rgb(30 62 133 / 0.18);
+  --drop-shadow-text-subtle: 0 4px 4px rgb(0 0 0 / 0.25);
+}
